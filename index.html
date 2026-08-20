@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iwara Downloader</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #111;
+      color: #fff;
+      margin: 0;
+      padding: 30px 16px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    input, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    input {
+      background: #222;
+      color: #fff;
+    }
+
+    button {
+      background: #5865f2;
+      color: white;
+      font-weight: bold;
+    }
+
+    button:active {
+      opacity: 0.7;
+    }
+
+    #status {
+      margin-top: 20px;
+      text-align: center;
+      color: #aaa;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Iwara Downloader</h1>
+
+    <input
+      id="url"
+      type="url"
+      placeholder="Iwaraの動画URLを入力"
+    >
+
+    <button onclick="analyze()">解析</button>
+
+    <div id="status"></div>
+  </div>
+
+  <script>
+    function analyze() {
+      const url = document.getElementById("url").value.trim();
+      const status = document.getElementById("status");
+
+      if (!url) {
+        status.textContent = "URLを入力してください。";
+        return;
+      }
+
+      if (!url.includes("iwara.tv")) {
+        status.textContent = "Iwara.tvのURLを入力してください。";
+        return;
+      }
+
+      status.textContent =
+        "URLを受け取りました。動画情報を解析します…";
+    }
+  </script>
+</body>
+</html>
